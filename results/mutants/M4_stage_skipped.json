@@ -1,0 +1,25 @@
+{
+ "mutant": "M4_stage_skipped",
+ "description": "A stage is dropped from the orchestrator's stage list (as if commented out)",
+ "stages_rerun": [
+  "T4_volatility"
+ ],
+ "exit_code": 2,
+ "seconds": 1.6,
+ "stage_status": {
+  "T4_volatility": "completed"
+ },
+ "stage_errors": [],
+ "rows_written": 8,
+ "fail_rows": 1,
+ "fail_keys": [
+  "H.5:ledger_coverage"
+ ],
+ "nan_notes": [],
+ "gate": "rejected: H.5: coverage gate failed: 134 rows incl. this one; never_ran=1; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0",
+ "fail_entries_excl_gate": 0,
+ "gate_counts": {
+  "never_ran": 1
+ },
+ "gate_verdict": "rejected"
+}

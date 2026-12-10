@@ -1,0 +1,30 @@
+{
+ "mutant": "M8_degenerate_threshold",
+ "description": "Wheat heat-stress threshold set to 60 C, so heat days are zero in every row",
+ "stages_rerun": [
+  "features",
+  "master",
+  "baseline",
+  "degdays"
+ ],
+ "exit_code": 0,
+ "seconds": 17.1,
+ "stage_status": {
+  "features": "completed",
+  "master": "completed",
+  "baseline": "completed",
+  "degdays": "completed"
+ },
+ "stage_errors": [],
+ "rows_written": 12,
+ "fail_rows": 0,
+ "fail_keys": [],
+ "nan_notes": [
+  "B.2:corr_EDD_vs_heatdays_Paddy",
+  "B.2:corr_EDD_vs_heatdays_Wheat"
+ ],
+ "gate": "accepted",
+ "fail_entries_excl_gate": 0,
+ "gate_counts": {},
+ "gate_verdict": "accepted"
+}

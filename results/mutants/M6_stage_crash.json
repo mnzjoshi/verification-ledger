@@ -1,0 +1,29 @@
+{
+ "mutant": "M6_stage_crash",
+ "description": "A mid-pipeline stage raises an exception before writing any row",
+ "stages_rerun": [
+  "F_robust"
+ ],
+ "exit_code": 2,
+ "seconds": 0.4,
+ "stage_status": {
+  "F_robust": "failed"
+ },
+ "stage_errors": [
+  "RuntimeError: injected crash"
+ ],
+ "rows_written": 1,
+ "fail_rows": 1,
+ "fail_keys": [
+  "H.5:ledger_coverage"
+ ],
+ "nan_notes": [],
+ "gate": "rejected: H.5: coverage gate failed: 134 rows incl. this one; never_ran=2; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0",
+ "fail_entries_excl_gate": 0,
+ "gate_consistent": "rejected: H.5: coverage gate failed: 77 rows incl. this one; never_ran=25; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0",
+ "fail_entries_consistent": 0,
+ "gate_counts": {
+  "never_ran": 25
+ },
+ "gate_verdict": "rejected"
+}

@@ -1,0 +1,24 @@
+{
+ "mutant": "R_after_review",
+ "description": "Unmutated rerun of master to degdays with the revised B.3 check",
+ "stages_rerun": [
+  "master",
+  "baseline",
+  "degdays"
+ ],
+ "exit_code": 0,
+ "seconds": 7.9,
+ "stage_status": {
+  "master": "completed",
+  "baseline": "completed",
+  "degdays": "completed"
+ },
+ "stage_errors": [],
+ "rows_written": 12,
+ "fail_rows": 0,
+ "fail_keys": [],
+ "nan_notes": [
+  "B.2:corr_EDD_vs_heatdays_Paddy"
+ ],
+ "gate": "accepted"
+}

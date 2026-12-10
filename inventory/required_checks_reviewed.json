@@ -1,0 +1,326 @@
+{
+ "description": "Inventory of checks for a full run of the July 2026 revision, reviewed by the authors on 10 December 2026 (Required, Optional or Drop). Required checks must PASS exactly once; Optional and Drop checks may be recorded but are not required. Drop marks checks retired in the October 2026 code. Derived from the PASS rows of the July 2026 ledger (5831cfc); each check's stage is taken from the script that writes it.",
+ "source_ledger_revision": "5831cfc",
+ "n": 53,
+ "checks": [
+  {
+   "step": "B.1",
+   "metric": "dd_thresholds_present",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.2",
+   "metric": "dd_rows",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.2",
+   "metric": "dd_nonnegative",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.2",
+   "metric": "dd_finite",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.2",
+   "metric": "edd_consistency",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.2",
+   "metric": "handcheck_chitwan_wheat_2015",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.3",
+   "metric": "master_rows_unchanged",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "B.3",
+   "metric": "dd_no_new_nan",
+   "stage": "degdays",
+   "decision": "Required"
+  },
+  {
+   "step": "SCOPE.2",
+   "metric": "primary_crops_pass_cutoff",
+   "stage": "scope",
+   "decision": "Required"
+  },
+  {
+   "step": "SCOPE.3",
+   "metric": "scoped_out_justified",
+   "stage": "scope",
+   "decision": "Required"
+  },
+  {
+   "step": "SCOPE.4",
+   "metric": "crop_scoping_built",
+   "stage": "scope",
+   "decision": "Required"
+  },
+  {
+   "step": "A.2",
+   "metric": "era2014_jump_Paddy",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.2",
+   "metric": "era2014_jump_Wheat",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.2",
+   "metric": "era2014_jump_Maize",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.3",
+   "metric": "faostat_corr_Paddy",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.3",
+   "metric": "faostat_corr_Wheat",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.3",
+   "metric": "faostat_corr_Maize",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "A.4",
+   "metric": "era2014_encoded",
+   "stage": "A_break",
+   "decision": "Required"
+  },
+  {
+   "step": "C.1",
+   "metric": "wheat_EDD_sign",
+   "stage": "C_infer",
+   "decision": "Optional"
+  },
+  {
+   "step": "C.thr.3",
+   "metric": "wheat_supWald_bootstrap_p",
+   "stage": "C_wheat",
+   "decision": "Optional"
+  },
+  {
+   "step": "D.1",
+   "metric": "vardecomp_sums1_Paddy",
+   "stage": "D_ceiling",
+   "decision": "Required"
+  },
+  {
+   "step": "D.1",
+   "metric": "vardecomp_sums1_Wheat",
+   "stage": "D_ceiling",
+   "decision": "Required"
+  },
+  {
+   "step": "D.1",
+   "metric": "vardecomp_sums1_Maize",
+   "stage": "D_ceiling",
+   "decision": "Required"
+  },
+  {
+   "step": "D.2",
+   "metric": "loses_to_persistence_Paddy",
+   "stage": "D_ceiling",
+   "decision": "Drop"
+  },
+  {
+   "step": "D.2",
+   "metric": "loses_to_persistence_Wheat",
+   "stage": "D_ceiling",
+   "decision": "Drop"
+  },
+  {
+   "step": "D.2",
+   "metric": "loses_to_persistence_Maize",
+   "stage": "D_ceiling",
+   "decision": "Drop"
+  },
+  {
+   "step": "E.3",
+   "metric": "at_least_one_index_hedges",
+   "stage": "E_index",
+   "decision": "Optional"
+  },
+  {
+   "step": "E.4",
+   "metric": "no_zeroloss_pilot",
+   "stage": "E_index",
+   "decision": "Required"
+  },
+  {
+   "step": "F.1",
+   "metric": "wheat_warm_sign_clusterSE",
+   "stage": "F_robust",
+   "decision": "Optional"
+  },
+  {
+   "step": "F.3",
+   "metric": "headline_stable_to_2014",
+   "stage": "F_robust",
+   "decision": "Optional"
+  },
+  {
+   "step": "T1.3",
+   "metric": "voi_ladder_built",
+   "stage": "T1_voi",
+   "decision": "Required"
+  },
+  {
+   "step": "T2.2",
+   "metric": "areayield_benchmark_built",
+   "stage": "T2_areayield",
+   "decision": "Required"
+  },
+  {
+   "step": "T4.3",
+   "metric": "monsoon_volatility_built",
+   "stage": "T4_volatility",
+   "decision": "Required"
+  },
+  {
+   "step": "DM.1",
+   "metric": "no_zeroloss_nominated",
+   "stage": "DM_map",
+   "decision": "Required"
+  },
+  {
+   "step": "DM.3",
+   "metric": "decision_map_built",
+   "stage": "DM_map",
+   "decision": "Required"
+  },
+  {
+   "step": "GAP.1",
+   "metric": "corpus_coded",
+   "stage": "GAP_corpus",
+   "decision": "Required"
+  },
+  {
+   "step": "U.4",
+   "metric": "uncertainty_built",
+   "stage": "U_uncertainty",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_algorithm_comparison.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_climate_coefficients.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_hedging_effectiveness.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_predictability_skill.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_variance_decomposition.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "G.2",
+   "metric": "figure_wheat_heat_threshold.png",
+   "stage": "G_figures",
+   "decision": "Required"
+  },
+  {
+   "step": "H.1",
+   "metric": "no_logs_in_canonical",
+   "stage": "H_audit",
+   "decision": "Optional"
+  },
+  {
+   "step": "H.1",
+   "metric": "manifest_complete",
+   "stage": "H_audit",
+   "decision": "Required"
+  },
+  {
+   "step": "H.2",
+   "metric": "every_script_classified",
+   "stage": "H_audit",
+   "decision": "Optional"
+  },
+  {
+   "step": "R1",
+   "metric": "legacy_readme_present",
+   "stage": "H_audit",
+   "decision": "Optional"
+  },
+  {
+   "step": "R2",
+   "metric": "main_entrypoint_complete",
+   "stage": "H_audit",
+   "decision": "Required"
+  },
+  {
+   "step": "T5",
+   "metric": "citations_confirmed",
+   "stage": "H_audit",
+   "decision": "Optional"
+  },
+  {
+   "step": "H.3",
+   "metric": "degree_days_reproduce",
+   "stage": "H_audit",
+   "decision": "Required"
+  },
+  {
+   "step": "H.3",
+   "metric": "fe_coefs_reproduce",
+   "stage": "H_audit",
+   "decision": "Required"
+  },
+  {
+   "step": "H.3",
+   "metric": "rf_path_deterministic",
+   "stage": "H_audit",
+   "decision": "Required"
+  },
+  {
+   "step": "H.4",
+   "metric": "ledger_no_fail",
+   "stage": "H_audit",
+   "decision": "Required"
+  }
+ ],
+ "reviewed": "2026-12-10"
+}

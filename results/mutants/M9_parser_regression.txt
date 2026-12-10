@@ -1,0 +1,12 @@
+E         'Kavrepalanchok'
+E         Use -v to get more diff
+
+study_long/tests/test_flash_parser.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED study_long/tests/test_flash_parser.py::test_variant_spellings_count_as_district_rows
+FAILED study_long/tests/test_flash_parser.py::test_header_detection_stops_at_the_first_data_row
+FAILED study_long/tests/test_flash_parser.py::test_parse_page_keeps_every_variant_named_district
+FAILED study_long/tests/test_flash_parser.py::test_total_row_is_dropped_not_absorbed_as_a_district
+FAILED study_long/tests/test_flash_parser.py::test_unmapped_labels_are_reported_rather_than_guessed
+FAILED study_long/tests/test_flash_parser.py::test_district_column_found_even_without_a_district_header_label
+6 failed, 84 passed in 11.44s

@@ -1,0 +1,532 @@
+{
+ "stages": [
+  {
+   "id": "ndvi",
+   "status": "completed",
+   "seconds": 3.3
+  },
+  {
+   "id": "crop_verify",
+   "status": "completed",
+   "seconds": 0.0
+  },
+  {
+   "id": "climate",
+   "status": "reused",
+   "seconds": 0.0
+  },
+  {
+   "id": "climate_verify",
+   "status": "completed",
+   "seconds": 0.0
+  },
+  {
+   "id": "features",
+   "status": "completed",
+   "seconds": 9.5
+  },
+  {
+   "id": "master",
+   "status": "completed",
+   "seconds": 0.1
+  },
+  {
+   "id": "baseline",
+   "status": "completed",
+   "seconds": 4.8
+  },
+  {
+   "id": "degdays",
+   "status": "completed",
+   "seconds": 2.2
+  },
+  {
+   "id": "scope",
+   "status": "completed",
+   "seconds": 0.9
+  },
+  {
+   "id": "A_break",
+   "status": "completed",
+   "seconds": 1.1
+  },
+  {
+   "id": "C_infer",
+   "status": "completed",
+   "seconds": 12.5
+  },
+  {
+   "id": "C_wheat",
+   "status": "completed",
+   "seconds": 96.0
+  },
+  {
+   "id": "D_ceiling",
+   "status": "completed",
+   "seconds": 1701.8
+  },
+  {
+   "id": "E_index",
+   "status": "completed",
+   "seconds": 1.3
+  },
+  {
+   "id": "F_robust",
+   "status": "completed",
+   "seconds": 1.2
+  },
+  {
+   "id": "T1_voi",
+   "status": "completed",
+   "seconds": 3906.6
+  },
+  {
+   "id": "T2_areayield",
+   "status": "completed",
+   "seconds": 0.9
+  },
+  {
+   "id": "T4_volatility",
+   "status": "completed",
+   "seconds": 1.3
+  },
+  {
+   "id": "DM_map",
+   "status": "completed",
+   "seconds": 0.9
+  },
+  {
+   "id": "GAP_corpus",
+   "status": "completed",
+   "seconds": 0.1
+  },
+  {
+   "id": "U_uncertainty",
+   "status": "completed",
+   "seconds": 1360.6
+  },
+  {
+   "id": "G_figures",
+   "status": "completed",
+   "seconds": 0.5
+  },
+  {
+   "id": "H_audit",
+   "status": "completed",
+   "seconds": 834.9
+  }
+ ],
+ "stage_of": {
+  "B.1|dd_thresholds_present": [
+   "degdays"
+  ],
+  "B.2|dd_rows": [
+   "degdays"
+  ],
+  "B.2|dd_nonnegative": [
+   "degdays"
+  ],
+  "B.2|dd_finite": [
+   "degdays"
+  ],
+  "B.2|edd_consistency": [
+   "degdays"
+  ],
+  "B.2|handcheck_chitwan_wheat_2015": [
+   "degdays"
+  ],
+  "B.2|corr_EDD_vs_heatdays_Paddy": [
+   "degdays"
+  ],
+  "B.2|corr_EDD_vs_heatdays_Wheat": [
+   "degdays"
+  ],
+  "B.2|corr_EDD_vs_heatdays_Maize": [
+   "degdays"
+  ],
+  "B.3|master_rows_unchanged": [
+   "degdays"
+  ],
+  "B.3|dd_no_new_nan": [
+   "degdays"
+  ],
+  "SCOPE.1|diagnostics_Paddy": [
+   "scope"
+  ],
+  "SCOPE.1|diagnostics_Maize": [
+   "scope"
+  ],
+  "SCOPE.1|diagnostics_Millet": [
+   "scope"
+  ],
+  "SCOPE.1|diagnostics_Buckwheat": [
+   "scope"
+  ],
+  "SCOPE.1|diagnostics_Wheat": [
+   "scope"
+  ],
+  "SCOPE.1|diagnostics_Barley": [
+   "scope"
+  ],
+  "SCOPE.2|primary_crops_pass_cutoff": [
+   "scope"
+  ],
+  "SCOPE.3|scoped_out_justified": [
+   "scope"
+  ],
+  "SCOPE.4|crop_scoping_built": [
+   "scope"
+  ],
+  "A.1|pettitt_change_year_Paddy": [
+   "A_break"
+  ],
+  "A.1|chow_p_Paddy": [
+   "A_break"
+  ],
+  "A.2|era2014_jump_Paddy": [
+   "A_break"
+  ],
+  "A.1|pettitt_change_year_Wheat": [
+   "A_break"
+  ],
+  "A.1|chow_p_Wheat": [
+   "A_break"
+  ],
+  "A.2|era2014_jump_Wheat": [
+   "A_break"
+  ],
+  "A.1|pettitt_change_year_Maize": [
+   "A_break"
+  ],
+  "A.1|chow_p_Maize": [
+   "A_break"
+  ],
+  "A.2|era2014_jump_Maize": [
+   "A_break"
+  ],
+  "A.3|faostat_corr_Paddy": [
+   "A_break"
+  ],
+  "A.3|faostat_era_jump_Paddy": [
+   "A_break"
+  ],
+  "A.3|faostat_corr_Wheat": [
+   "A_break"
+  ],
+  "A.3|faostat_era_jump_Wheat": [
+   "A_break"
+  ],
+  "A.3|faostat_corr_Maize": [
+   "A_break"
+  ],
+  "A.3|faostat_era_jump_Maize": [
+   "A_break"
+  ],
+  "A.4|era2014_encoded": [
+   "A_break"
+  ],
+  "C.1|Paddy_EDD": [
+   "C_infer"
+  ],
+  "C.1|wheat_EDD_sign": [
+   "C_infer"
+  ],
+  "C.1|Maize_EDD": [
+   "C_infer"
+  ],
+  "C.2|wheat_EDD_sign_stable_SEASON": [
+   "C_infer"
+  ],
+  "C.2|maize_precipsq_curvature": [
+   "C_infer"
+  ],
+  "C.3|wheat_EDD_placebo_p_SEASON": [
+   "C_infer"
+  ],
+  "C.4|wheat_EDD_loyo_sign_share_SEASON": [
+   "C_infer"
+  ],
+  "C.verdict|wheat_heat_channel_SEASON": [
+   "C_infer"
+  ],
+  "C.thr.1|wheat_tau_hat": [
+   "C_wheat"
+  ],
+  "C.thr.2|wheat_naive_p_at_tauhat": [
+   "C_wheat"
+  ],
+  "C.thr.3|wheat_supWald_bootstrap_p": [
+   "C_wheat"
+  ],
+  "C.verdict|wheat_heat_channel_final": [
+   "C_wheat"
+  ],
+  "D.1|vardecomp_sums1_Paddy": [
+   "D_ceiling"
+  ],
+  "D.1|between_share_Paddy": [
+   "D_ceiling"
+  ],
+  "D.1|vardecomp_sums1_Wheat": [
+   "D_ceiling"
+  ],
+  "D.1|between_share_Wheat": [
+   "D_ceiling"
+  ],
+  "D.1|vardecomp_sums1_Maize": [
+   "D_ceiling"
+  ],
+  "D.1|between_share_Maize": [
+   "D_ceiling"
+  ],
+  "D.2|skill_clim_Paddy": [
+   "D_ceiling"
+  ],
+  "D.2|loses_to_persistence_Paddy": [
+   "D_ceiling"
+  ],
+  "D.2|skill_clim_Wheat": [
+   "D_ceiling"
+  ],
+  "D.2|loses_to_persistence_Wheat": [
+   "D_ceiling"
+  ],
+  "D.2|skill_clim_Maize": [
+   "D_ceiling"
+  ],
+  "D.2|loses_to_persistence_Maize": [
+   "D_ceiling"
+  ],
+  "D.3|post2014_skill_clim_Paddy": [
+   "D_ceiling"
+  ],
+  "D.3|post2014_skill_clim_Wheat": [
+   "D_ceiling"
+  ],
+  "D.3|post2014_skill_clim_Maize": [
+   "D_ceiling"
+  ],
+  "E.1|basisrisk_unit_test": [
+   "E_index"
+  ],
+  "E.3|hedging_vs_placebo_Paddy": [
+   "E_index"
+  ],
+  "E.3|median_payout_loss_corr_Paddy": [
+   "E_index"
+  ],
+  "E.3|median_ce_gain_Paddy": [
+   "E_index"
+  ],
+  "E.3|hedging_vs_placebo_Wheat": [
+   "E_index"
+  ],
+  "E.3|median_payout_loss_corr_Wheat": [
+   "E_index"
+  ],
+  "E.3|median_ce_gain_Wheat": [
+   "E_index"
+  ],
+  "E.3|hedging_vs_placebo_Maize": [
+   "E_index"
+  ],
+  "E.3|median_payout_loss_corr_Maize": [
+   "E_index"
+  ],
+  "E.3|median_ce_gain_Maize": [
+   "E_index"
+  ],
+  "E.3|at_least_one_index_hedges": [
+   "E_index"
+  ],
+  "E.4|no_zeroloss_pilot": [
+   "E_index"
+  ],
+  "E.4|pilot_shortlist_size": [
+   "E_index"
+  ],
+  "F.1|morans_I_wheat_resid": [
+   "F_robust"
+  ],
+  "F.1|wheat_warm_sign_clusterSE": [
+   "F_robust"
+  ],
+  "F.2|wheat_warmth_vs_rainfall_hedging": [
+   "F_robust"
+  ],
+  "F.3|headline_stable_to_2014": [
+   "F_robust"
+  ],
+  "T1.1|dR2_climate_ndvi_Paddy": [
+   "T1_voi"
+  ],
+  "T1.2|dR2_disaster_Paddy": [
+   "T1_voi"
+  ],
+  "T1.1|dR2_climate_ndvi_Wheat": [
+   "T1_voi"
+  ],
+  "T1.2|dR2_disaster_Wheat": [
+   "T1_voi"
+  ],
+  "T1.1|dR2_climate_ndvi_Maize": [
+   "T1_voi"
+  ],
+  "T1.2|dR2_disaster_Maize": [
+   "T1_voi"
+  ],
+  "T1.3|voi_ladder_built": [
+   "T1_voi"
+  ],
+  "T2.1|weather_vs_areayield_Paddy": [
+   "T2_areayield"
+  ],
+  "T2.1|weather_vs_areayield_Wheat": [
+   "T2_areayield"
+  ],
+  "T2.1|weather_vs_areayield_Maize": [
+   "T2_areayield"
+  ],
+  "T2.2|areayield_benchmark_built": [
+   "T2_areayield"
+  ],
+  "T4.1|gs_precip_CV_Paddy": [
+   "T4_volatility"
+  ],
+  "T4.2|shock_var_share_Paddy": [
+   "T4_volatility"
+  ],
+  "T4.1|gs_precip_CV_Wheat": [
+   "T4_volatility"
+  ],
+  "T4.2|shock_var_share_Wheat": [
+   "T4_volatility"
+  ],
+  "T4.1|gs_precip_CV_Maize": [
+   "T4_volatility"
+  ],
+  "T4.2|shock_var_share_Maize": [
+   "T4_volatility"
+  ],
+  "T4.3|monsoon_volatility_built": [
+   "T4_volatility"
+  ],
+  "DM.1|no_zeroloss_nominated": [
+   "DM_map"
+  ],
+  "DM.2|index_viable_Paddy": [
+   "DM_map"
+  ],
+  "DM.2|index_viable_Wheat": [
+   "DM_map"
+  ],
+  "DM.2|index_viable_Maize": [
+   "DM_map"
+  ],
+  "DM.3|decision_map_built": [
+   "DM_map"
+  ],
+  "GAP.1|corpus_coded": [
+   "GAP_corpus"
+  ],
+  "GAP.2|leg_a_naive_benchmark": [
+   "GAP_corpus"
+  ],
+  "GAP.3|leg_b_developing_vs_datarich": [
+   "GAP_corpus"
+  ],
+  "GAP.4|leg_c_detrended_shock": [
+   "GAP_corpus"
+  ],
+  "GAP.5|nepal_himalayan_studies": [
+   "GAP_corpus"
+  ],
+  "GAP.6|sweep_counterexamples": [
+   "GAP_corpus"
+  ],
+  "U.1|hedging_ci_Paddy": [
+   "U_uncertainty"
+  ],
+  "U.1|hedging_ci_Wheat": [
+   "U_uncertainty"
+  ],
+  "U.1|hedging_ci_Maize": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_climatology_ci_Paddy": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_persistence_ci_Paddy": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_climatology_ci_Wheat": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_persistence_ci_Wheat": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_climatology_ci_Maize": [
+   "U_uncertainty"
+  ],
+  "U.2|skill_vs_persistence_ci_Maize": [
+   "U_uncertainty"
+  ],
+  "U.3|shortlist_fragility": [
+   "U_uncertainty"
+  ],
+  "U.4|uncertainty_built": [
+   "U_uncertainty"
+  ],
+  "G.2|figure_algorithm_comparison.png": [
+   "G_figures"
+  ],
+  "G.2|figure_climate_coefficients.png": [
+   "G_figures"
+  ],
+  "G.2|figure_hedging_effectiveness.png": [
+   "G_figures"
+  ],
+  "G.2|figure_predictability_skill.png": [
+   "G_figures"
+  ],
+  "G.2|figure_variance_decomposition.png": [
+   "G_figures"
+  ],
+  "G.2|figure_wheat_heat_threshold.png": [
+   "G_figures"
+  ],
+  "H.1|no_logs_in_canonical": [
+   "H_audit"
+  ],
+  "H.1|archived_count": [
+   "H_audit"
+  ],
+  "H.1|manifest_complete": [
+   "H_audit"
+  ],
+  "H.2|every_script_classified": [
+   "H_audit"
+  ],
+  "R1|legacy_readme_present": [
+   "H_audit"
+  ],
+  "R2|main_entrypoint_complete": [
+   "H_audit"
+  ],
+  "T5|citations_confirmed": [
+   "H_audit"
+  ],
+  "H.3|degree_days_reproduce": [
+   "H_audit"
+  ],
+  "H.3|fe_coefs_reproduce": [
+   "H_audit"
+  ],
+  "H.3|rf_path_deterministic": [
+   "H_audit"
+  ],
+  "H.4|ledger_no_fail": [
+   "H_audit"
+  ]
+ }
+}

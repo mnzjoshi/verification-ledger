@@ -1,0 +1,542 @@
+diff --git a/study_long/main.py b/study_long/main.py
+index 4e5dfd9..1ea1b35 100644
+--- a/study_long/main.py
++++ b/study_long/main.py
+@@ -136,6 +136,14 @@ def main(argv=None):
+     g.add_argument("--from", dest="from_", metavar="ID", help="run from this stage to the end")
+     g.add_argument("--experiments", action="store_true",
+                    help="run the opt-in methods studies (not in the default run)")
++    ap.add_argument("--reuse", action="append", default=[], metavar="ID",
++                    help="do not execute this stage; reuse its committed outputs (recorded as 'reused')")
++    ap.add_argument("--to", dest="to_", metavar="ID",
++                    help="with --from: stop after this stage (used by the mutation experiments)")
++    ap.add_argument("--gate", action="store_true",
++                    help="run the coverage gate after a partial run (full runs always run it)")
++    ap.add_argument("--prior-record", metavar="JSON",
++                    help="run_record.json of an earlier run whose completed stages count as completed")
+     args = ap.parse_args(argv)
+ 
+     if args.list:
+@@ -153,6 +161,8 @@ def main(argv=None):
+             ap.error(f"unknown stage id {args.from_!r}; valid: {', '.join(IDS)}")
+         start = IDS.index(args.from_)
+         selected = STAGES[start:]
++        if args.to_:
++            selected = selected[:[x[0] for x in selected].index(args.to_) + 1]
+         full = False
+     elif args.experiments:
+         selected = EXPERIMENTS
+@@ -170,22 +180,64 @@ def main(argv=None):
+     else:
+         print(f"[main] partial run: {len(selected)} stage(s), ledger appended (not reset)")
+ 
++    import json, subprocess
++    from datetime import datetime, timezone
++    from study_long.src import ledger
++    record = {"git_revision": subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"],
++                                             capture_output=True, text=True).stdout.strip(),
++              "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
++              "full_run": full, "stages": []}
++    prior = []
++    if args.prior_record:
++        prior = [st for st in json.load(open(args.prior_record))["stages"] if st["status"] == "completed"]
++        record["prior_completed"] = [st["id"] for st in prior]
+     t0 = time.time()
+     for sid, label, fname in selected:
+-        run_stage(sid, label, fname)
++        if sid in args.reuse:
++            record["stages"].append({"id": sid, "status": "reused", "seconds": 0.0})
++            print(f"-- stage {sid} REUSED (committed outputs; not executed)")
++            continue
++        ledger.set_stage(sid)
++        ts = time.time()
++        try:
++            run_stage(sid, label, fname)
++        except Exception as e:  # record the failure, stop (later stages depend on it), then audit
++            record["stages"].append({"id": sid, "status": "failed", "seconds": round(time.time() - ts, 1),
++                                     "error": f"{type(e).__name__}: {e}"[:300]})
++            print(f"!! stage {sid} FAILED: {type(e).__name__}: {e}")
++            break
++        record["stages"].append({"id": sid, "status": "completed", "seconds": round(time.time() - ts, 1)})
++    ledger.set_stage(None)
+ 
+     print("\n" + "=" * 78)
+-    print(f"PIPELINE COMPLETE — {len(selected)} stage(s) in {time.time() - t0:.1f}s")
+-    if full:
+-        from study_long.src import ledger
++    print(f"PIPELINE FINISHED — {len(record['stages'])} stage(s) in {time.time() - t0:.1f}s")
++    rc = 0
++    if any(st["status"] == "failed" for st in record["stages"]):
++        rc = 1
++    if full or args.gate:
+         import pandas as pd
+         led = pd.read_csv(ledger.LEDGER)
+         fails = int((led["status"] == "FAIL").sum())
+-        print(f"Ledger: {len(led)} rows | FAIL = {fails}")
+-        print("AUDIT PASS (0 FAIL)." if fails == 0 else "AUDIT: FAIL rows present — investigate.")
+-        return 1 if fails else 0
+-    return 0
+-
++        print(f"Ledger: {len(led)} rows | FAIL = {fails}   (failure-count view)")
++        inv_path = REPO / "study_long" / "required_checks.json"
++        checks = json.load(open(inv_path))["checks"]
++        inv = {(c["step"], c["metric"]): c["stage"] for c in checks if c.get("decision", "Required") == "Required"}
++        opt = {(c["step"], c["metric"]) for c in checks if c.get("decision") in ("Optional", "Drop")}
++        completed = {st["id"] for st in record["stages"] + prior if st["status"] == "completed"}
++        try:
++            ledger.verify_coverage(inv, completed, opt)
++            record["gate"] = "accepted"
++            print("COVERAGE GATE: accepted")
++        except RuntimeError as e:
++            record["gate"] = f"rejected: {e}"
++            print(f"COVERAGE GATE: rejected -- {e}")
++            rc = 2
++    record["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
++    record["stage_of"] = {f"{k[0]}|{k[1]}": sorted(map(str, v)) for k, v in ledger.STAGE_OF.items()}
++    out = REPO / "study_long" / "outputs" / "paper" / "run_record.json"
++    out.parent.mkdir(parents=True, exist_ok=True)
++    json.dump(record, open(out, "w"), indent=1)
++    return rc
+ 
+ if __name__ == "__main__":
+     sys.exit(main())
+diff --git a/study_long/required_checks.json b/study_long/required_checks.json
+new file mode 100644
+index 0000000..42538e2
+--- /dev/null
++++ b/study_long/required_checks.json
+@@ -0,0 +1,326 @@
++{
++ "description": "Inventory of checks for a full run of the July 2026 revision, reviewed by the authors on 10 December 2026 (Required, Optional or Drop). Required checks must PASS exactly once; Optional and Drop checks may be recorded but are not required. Drop marks checks retired in the October 2026 code. Derived from the PASS rows of the July 2026 ledger (5831cfc); each check's stage is taken from the script that writes it.",
++ "source_ledger_revision": "5831cfc",
++ "n": 53,
++ "checks": [
++  {
++   "step": "B.1",
++   "metric": "dd_thresholds_present",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.2",
++   "metric": "dd_rows",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.2",
++   "metric": "dd_nonnegative",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.2",
++   "metric": "dd_finite",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.2",
++   "metric": "edd_consistency",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.2",
++   "metric": "handcheck_chitwan_wheat_2015",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.3",
++   "metric": "master_rows_unchanged",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "B.3",
++   "metric": "dd_no_new_nan",
++   "stage": "degdays",
++   "decision": "Required"
++  },
++  {
++   "step": "SCOPE.2",
++   "metric": "primary_crops_pass_cutoff",
++   "stage": "scope",
++   "decision": "Required"
++  },
++  {
++   "step": "SCOPE.3",
++   "metric": "scoped_out_justified",
++   "stage": "scope",
++   "decision": "Required"
++  },
++  {
++   "step": "SCOPE.4",
++   "metric": "crop_scoping_built",
++   "stage": "scope",
++   "decision": "Required"
++  },
++  {
++   "step": "A.2",
++   "metric": "era2014_jump_Paddy",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.2",
++   "metric": "era2014_jump_Wheat",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.2",
++   "metric": "era2014_jump_Maize",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.3",
++   "metric": "faostat_corr_Paddy",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.3",
++   "metric": "faostat_corr_Wheat",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.3",
++   "metric": "faostat_corr_Maize",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "A.4",
++   "metric": "era2014_encoded",
++   "stage": "A_break",
++   "decision": "Required"
++  },
++  {
++   "step": "C.1",
++   "metric": "wheat_EDD_sign",
++   "stage": "C_infer",
++   "decision": "Optional"
++  },
++  {
++   "step": "C.thr.3",
++   "metric": "wheat_supWald_bootstrap_p",
++   "stage": "C_wheat",
++   "decision": "Optional"
++  },
++  {
++   "step": "D.1",
++   "metric": "vardecomp_sums1_Paddy",
++   "stage": "D_ceiling",
++   "decision": "Required"
++  },
++  {
++   "step": "D.1",
++   "metric": "vardecomp_sums1_Wheat",
++   "stage": "D_ceiling",
++   "decision": "Required"
++  },
++  {
++   "step": "D.1",
++   "metric": "vardecomp_sums1_Maize",
++   "stage": "D_ceiling",
++   "decision": "Required"
++  },
++  {
++   "step": "D.2",
++   "metric": "loses_to_persistence_Paddy",
++   "stage": "D_ceiling",
++   "decision": "Drop"
++  },
++  {
++   "step": "D.2",
++   "metric": "loses_to_persistence_Wheat",
++   "stage": "D_ceiling",
++   "decision": "Drop"
++  },
++  {
++   "step": "D.2",
++   "metric": "loses_to_persistence_Maize",
++   "stage": "D_ceiling",
++   "decision": "Drop"
++  },
++  {
++   "step": "E.3",
++   "metric": "at_least_one_index_hedges",
++   "stage": "E_index",
++   "decision": "Optional"
++  },
++  {
++   "step": "E.4",
++   "metric": "no_zeroloss_pilot",
++   "stage": "E_index",
++   "decision": "Required"
++  },
++  {
++   "step": "F.1",
++   "metric": "wheat_warm_sign_clusterSE",
++   "stage": "F_robust",
++   "decision": "Optional"
++  },
++  {
++   "step": "F.3",
++   "metric": "headline_stable_to_2014",
++   "stage": "F_robust",
++   "decision": "Optional"
++  },
++  {
++   "step": "T1.3",
++   "metric": "voi_ladder_built",
++   "stage": "T1_voi",
++   "decision": "Required"
++  },
++  {
++   "step": "T2.2",
++   "metric": "areayield_benchmark_built",
++   "stage": "T2_areayield",
++   "decision": "Required"
++  },
++  {
++   "step": "T4.3",
++   "metric": "monsoon_volatility_built",
++   "stage": "T4_volatility",
++   "decision": "Required"
++  },
++  {
++   "step": "DM.1",
++   "metric": "no_zeroloss_nominated",
++   "stage": "DM_map",
++   "decision": "Required"
++  },
++  {
++   "step": "DM.3",
++   "metric": "decision_map_built",
++   "stage": "DM_map",
++   "decision": "Required"
++  },
++  {
++   "step": "GAP.1",
++   "metric": "corpus_coded",
++   "stage": "GAP_corpus",
++   "decision": "Required"
++  },
++  {
++   "step": "U.4",
++   "metric": "uncertainty_built",
++   "stage": "U_uncertainty",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_algorithm_comparison.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_climate_coefficients.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_hedging_effectiveness.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_predictability_skill.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_variance_decomposition.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "G.2",
++   "metric": "figure_wheat_heat_threshold.png",
++   "stage": "G_figures",
++   "decision": "Required"
++  },
++  {
++   "step": "H.1",
++   "metric": "no_logs_in_canonical",
++   "stage": "H_audit",
++   "decision": "Optional"
++  },
++  {
++   "step": "H.1",
++   "metric": "manifest_complete",
++   "stage": "H_audit",
++   "decision": "Required"
++  },
++  {
++   "step": "H.2",
++   "metric": "every_script_classified",
++   "stage": "H_audit",
++   "decision": "Optional"
++  },
++  {
++   "step": "R1",
++   "metric": "legacy_readme_present",
++   "stage": "H_audit",
++   "decision": "Optional"
++  },
++  {
++   "step": "R2",
++   "metric": "main_entrypoint_complete",
++   "stage": "H_audit",
++   "decision": "Required"
++  },
++  {
++   "step": "T5",
++   "metric": "citations_confirmed",
++   "stage": "H_audit",
++   "decision": "Optional"
++  },
++  {
++   "step": "H.3",
++   "metric": "degree_days_reproduce",
++   "stage": "H_audit",
++   "decision": "Required"
++  },
++  {
++   "step": "H.3",
++   "metric": "fe_coefs_reproduce",
++   "stage": "H_audit",
++   "decision": "Required"
++  },
++  {
++   "step": "H.3",
++   "metric": "rf_path_deterministic",
++   "stage": "H_audit",
++   "decision": "Required"
++  },
++  {
++   "step": "H.4",
++   "metric": "ledger_no_fail",
++   "stage": "H_audit",
++   "decision": "Required"
++  }
++ ],
++ "reviewed": "2026-12-10"
++}
+\ No newline at end of file
+diff --git a/study_long/scripts/21_build_degree_days.py b/study_long/scripts/21_build_degree_days.py
+index 87c5e9d..f520039 100644
+--- a/study_long/scripts/21_build_degree_days.py
++++ b/study_long/scripts/21_build_degree_days.py
+@@ -88,7 +88,10 @@ def main():
+     master = pd.read_csv(MASTER)
+     n0 = len(master)
+     merged = master.merge(wide, on=["District", "Fiscal_Year"], how="left")
+-    ledger.check("B.3", "master_rows_unchanged", len(merged), len(merged) == n0, f"=={n0}")
++    # Absolute expectation (author review, Dec 2026): a relative n0 passed when the
++    # master panel had already lost a district upstream (mutation M1b).
++    ledger.check("B.3", "master_rows_unchanged", len(merged),
++                 len(merged) == n0 == exp_rows, f"=={exp_rows} (75x{len(YEARS_LONG)})")
+     newcols = gcols + ecols
+     n_nan = int(merged[newcols].isnull().sum().sum())
+     ledger.check("B.3", "dd_no_new_nan", n_nan, n_nan == 0, "0 NaN in GDD/EDD after merge")
+diff --git a/study_long/src/ledger.py b/study_long/src/ledger.py
+index 9da12fc..b0fcb0b 100644
+--- a/study_long/src/ledger.py
++++ b/study_long/src/ledger.py
+@@ -10,6 +10,7 @@ Rows append to study_long/outputs/paper/verification_ledger.csv. Helpers `check`
+ (bool->PASS/FAIL) and `note` (informational) wrap the common cases.
+ """
+ 
++import collections
+ import csv
+ from datetime import datetime, timezone
+ 
+@@ -19,6 +20,16 @@ LEDGER = paths.OUT / "paper" / "verification_ledger.csv"
+ COLS = ["timestamp", "step", "metric", "value", "expected", "status", "note"]
+ VALID = {"PASS", "FAIL", "NOTE"}
+ 
++# Run-time stage tagging: main.py calls set_stage() before each stage, so every persisted
++# row can be attributed to the stage that wrote it (step prefixes are not reliable).
++CURRENT_STAGE = None
++STAGE_OF = collections.defaultdict(set)
++
++
++def set_stage(sid):
++    global CURRENT_STAGE
++    CURRENT_STAGE = sid
++
+ 
+ def _ensure():
+     (paths.OUT / "paper").mkdir(parents=True, exist_ok=True)
+@@ -49,6 +60,7 @@ def record(step, metric, value, expected, status, note=""):
+     }
+     with open(LEDGER, "a", newline="") as f:
+         csv.DictWriter(f, COLS).writerow(row)
++    STAGE_OF[(step, metric)].add(CURRENT_STAGE)
+     print(f"  [ledger] {step} | {metric} = {value} (exp {expected}) -> {status}"
+           + (f"  // {note}" if note else ""))
+     return row
+@@ -62,3 +74,53 @@ def check(step, metric, value, ok, expected, note=""):
+ def note(step, metric, value, expected="(informational)", note_=""):
+     """Record an informational NOTE row."""
+     return record(step, metric, value, expected, "NOTE", note_)
++
++
++def verify_coverage(inventory, completed_stages, optional=()):
++    """Fail closed unless the saved ledger fully evidences a complete run.
++
++    inventory: {(step, metric): stage_id} for every required check.
++    completed_stages: stage ids the orchestrator saw finish with exit
++        code 0, recorded independently of the ledger.
++    optional: (step, metric) keys that may be recorded but are not required
++        (reviewed as optional, or retired); they are not flagged as undeclared.
++
++    Called by main.py at the end of a full run (branch gate-run-jul).
++    """
++    _ensure()
++    with open(LEDGER, newline="") as f:
++        rows = list(csv.DictReader(f))
++    asserted = [(r["step"], r["metric"]) for r in rows
++                if r["status"] in ("PASS", "FAIL")]
++    counts = collections.Counter(asserted)
++    passed = {(r["step"], r["metric"]) for r in rows if r["status"] == "PASS"}
++    fails = sum(r["status"] == "FAIL" for r in rows)
++
++    # 1. Reconcile the inventory with the recorded assertions.
++    missing = [k for k in inventory if k not in counts]
++    optional = set(optional)
++    undeclared = [k for k in counts if k not in inventory and k not in optional]
++    duplicated = [k for k, n in counts.items() if n > 1]
++    # 2. Validate status: one PASS row per required check, no FAIL anywhere.
++    not_passed = [k for k in inventory if k in counts and k not in passed]
++    # 3. Use execution records to separate "never ran" from "ran, not saved".
++    never_ran = [k for k in missing if inventory[k] not in completed_stages]
++    unsaved = [k for k in missing if inventory[k] in completed_stages]
++
++    problems = {"never_ran": never_ran, "unsaved": unsaved,
++                "undeclared": undeclared, "duplicated": duplicated,
++                "not_passed": not_passed}
++    n_bad = sum(len(v) for v in problems.values()) + fails
++    summary = (f"{len(rows) + 1} rows incl. this one; "
++               + "; ".join(f"{k}={len(v)}" for k, v in problems.items())
++               + f"; FAIL={fails}")
++    check("H.5", "ledger_coverage", n_bad, n_bad == 0,
++          f"all {len(inventory)} required checks passed once", summary)
++
++    # 4. Confirm the saved ledger agrees with the summary just reported.
++    with open(LEDGER, newline="") as f:
++        saved = list(csv.DictReader(f))
++    if len(saved) != len(rows) + 1 or saved[-1]["note"] != summary:
++        raise RuntimeError("H.5: saved ledger does not match the gate's summary")
++    if n_bad:
++        raise RuntimeError(f"H.5: coverage gate failed: {summary}")

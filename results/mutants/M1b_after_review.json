@@ -1,0 +1,27 @@
+{
+ "mutant": "M1b_after_review",
+ "description": "One district (Bhaktapur) filtered out after the master panel's checks, just before it is saved",
+ "stages_rerun": [
+  "master",
+  "baseline",
+  "degdays"
+ ],
+ "exit_code": 2,
+ "seconds": 10.9,
+ "stage_status": {
+  "master": "completed",
+  "baseline": "completed",
+  "degdays": "completed"
+ },
+ "stage_errors": [],
+ "rows_written": 12,
+ "fail_rows": 2,
+ "fail_keys": [
+  "B.3:master_rows_unchanged",
+  "H.5:ledger_coverage"
+ ],
+ "nan_notes": [
+  "B.2:corr_EDD_vs_heatdays_Paddy"
+ ],
+ "gate": "rejected: H.5: coverage gate failed: 138 rows incl. this one; never_ran=0; unsaved=0; undeclared=0; duplicated=0; not_passed=1; FAIL=1"
+}

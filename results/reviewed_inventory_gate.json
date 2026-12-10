@@ -1,0 +1,8 @@
+{
+ "n_required": 41,
+ "n_optional_or_drop": 12,
+ "reviewed_inventory": "accepted",
+ "reviewed_without_optional_list": "H.5: coverage gate failed: 138 rows incl. this one; never_ran=0; unsaved=0; undeclared=12; duplicated=0; not_passed=0; FAIL=0",
+ "optional_row_removed (C.1)": "accepted",
+ "required_row_removed (B.2 dd_rows)": "H.5: coverage gate failed: 137 rows incl. this one; never_ran=0; unsaved=1; undeclared=0; duplicated=0; not_passed=0; FAIL=0"
+}

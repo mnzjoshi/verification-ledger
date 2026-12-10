@@ -1,0 +1,183 @@
+{
+ "July": {
+  "rows": 137,
+  "step_ids": 57,
+  "status": {
+   "NOTE": 84,
+   "PASS": 53
+  },
+  "steps_multi_row": 26,
+  "max_rows_per_step": 10,
+  "steps_with_pass": 32,
+  "pass_steps_multi_check": 9,
+  "pass_checks_sharing_step": 30,
+  "pass_checks_sole_in_step": 23,
+  "pass_by_category": {
+   "Artifact completeness": 14,
+   "Structural integrity": 8,
+   "Expected-result assertion": 8,
+   "Numerical agreement or reproduction": 7,
+   "Process or evidence hygiene": 6,
+   "Data-quality or scoping criterion": 5,
+   "Mathematical identity": 3,
+   "Decision guardrail": 2
+  },
+  "note_latent_assertions": 24,
+  "note_nan_values": 1,
+  "note_claims_passed": 2,
+  "plain_asserts_total": 17,
+  "plain_asserts_by_file": [
+   {
+    "file": "scripts/01_extend_ndvi.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/03_verify_crop_slice.py",
+    "plain_asserts": 3,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/05_emit_daily_climate_long.py",
+    "plain_asserts": 3,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/06_build_climate_features_long.py",
+    "plain_asserts": 2,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/07_build_master_long.py",
+    "plain_asserts": 4,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/08_baseline_detrend_long.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/climate_features.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/era5_daily.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/seq_models.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   }
+  ],
+  "run_id_field": false,
+  "span": [
+   "2026-07-07T09:49:20+00:00",
+   "2026-07-07T10:36:48+00:00"
+  ]
+ },
+ "October": {
+  "rows": 173,
+  "step_ids": 67,
+  "status": {
+   "NOTE": 105,
+   "PASS": 68
+  },
+  "steps_multi_row": 36,
+  "max_rows_per_step": 10,
+  "steps_with_pass": 36,
+  "pass_steps_multi_check": 13,
+  "pass_checks_sharing_step": 45,
+  "pass_checks_sole_in_step": 23,
+  "pass_by_category": {
+   "Expected-result assertion": 20,
+   "Artifact completeness": 14,
+   "Structural integrity": 11,
+   "Numerical agreement or reproduction": 7,
+   "Process or evidence hygiene": 6,
+   "Data-quality or scoping criterion": 5,
+   "Mathematical identity": 3,
+   "Decision guardrail": 2
+  },
+  "note_latent_assertions": 21,
+  "note_nan_values": 1,
+  "note_claims_passed": 2,
+  "plain_asserts_total": 17,
+  "plain_asserts_by_file": [
+   {
+    "file": "scripts/01_extend_ndvi.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/03_verify_crop_slice.py",
+    "plain_asserts": 3,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/05_emit_daily_climate_long.py",
+    "plain_asserts": 3,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/06_build_climate_features_long.py",
+    "plain_asserts": 2,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/07_build_master_long.py",
+    "plain_asserts": 4,
+    "writes_ledger": false
+   },
+   {
+    "file": "scripts/08_baseline_detrend_long.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/climate_features.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/era5_daily.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   },
+   {
+    "file": "src/seq_models.py",
+    "plain_asserts": 1,
+    "writes_ledger": false
+   }
+  ],
+  "run_id_field": false,
+  "span": [
+   "2026-10-14T11:53:49+00:00",
+   "2026-10-15T04:29:01+00:00"
+  ]
+ },
+ "drift": {
+  "july_required": 53,
+  "october_required": 68,
+  "retained": 50,
+  "retired": [
+   [
+    "D.2",
+    "loses_to_persistence_Maize"
+   ],
+   [
+    "D.2",
+    "loses_to_persistence_Paddy"
+   ],
+   [
+    "D.2",
+    "loses_to_persistence_Wheat"
+   ]
+  ],
+  "added": 18,
+  "status_changes": 0
+ }
+}

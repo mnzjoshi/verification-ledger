@@ -1,0 +1,69 @@
+timestamp,step,metric,value,expected,status,note,category
+2026-10-14T11:53:49+00:00,B.1,dd_thresholds_present,True,base+heat for all primary crops,PASS,"base={'Paddy': 10.0, 'Wheat': 5.0, 'Maize': 8.0}, heat={'Paddy': 35.0, 'Wheat': 31.0, 'Maize': 32.0}",Structural integrity
+2026-10-14T11:53:50+00:00,B.2,dd_rows,1575,==1575 (75x21),PASS,,Structural integrity
+2026-10-14T11:53:50+00:00,B.2,dd_nonnegative,True,GDD>=0 and EDD>=0,PASS,,Structural integrity
+2026-10-14T11:53:50+00:00,B.2,dd_finite,True,no inf/nan,PASS,,Structural integrity
+2026-10-14T11:53:50+00:00,B.2,edd_consistency,0,EDD>0 only when a day exceeds heat thr,PASS,,Structural integrity
+2026-10-14T11:53:50+00:00,B.2,handcheck_chitwan_wheat_2015,"dGDD=0.00e+00,dEDD=0.00e+00",<1e-6 vs manual daily recompute,PASS,"GDD=2709.3, EDD=0.1",Numerical agreement or reproduction
+2026-10-14T11:53:50+00:00,B.3,master_rows_unchanged,1575,==1575,PASS,,Structural integrity
+2026-10-14T11:53:50+00:00,B.3,dd_no_new_nan,0,0 NaN in GDD/EDD after merge,PASS,,Structural integrity
+2026-10-14T11:53:51+00:00,SCOPE.2,primary_crops_pass_cutoff,"{'Paddy': 0.599, 'Wheat': 0.431, 'Maize': 0.266}",baseline R2 >= 0.15 for Paddy/Wheat/Maize,PASS,,Data-quality or scoping criterion
+2026-10-14T11:53:51+00:00,SCOPE.3,scoped_out_justified,3/3,every scoped-out crop fails >=1 scoping criterion,PASS,,Data-quality or scoping criterion
+2026-10-14T11:53:51+00:00,SCOPE.4,crop_scoping_built,6 crops,one diagnostics row per cereal,PASS,,Artifact completeness
+2026-10-14T11:53:51+00:00,A.5,pettitt_detrended_p_Paddy,0.819,>= 0.05 (no break once the trend is removed),PASS,change-year 2004/2005,Expected-result assertion
+2026-10-14T11:53:52+00:00,A.2,era2014_jump_Paddy,0.1178,|jump|<= 0.6 t/ha,PASS,p=0.043,Data-quality or scoping criterion
+2026-10-14T11:53:52+00:00,A.5,pettitt_detrended_p_Wheat,0.481,>= 0.05 (no break once the trend is removed),PASS,change-year 2004/2005,Expected-result assertion
+2026-10-14T11:53:52+00:00,A.2,era2014_jump_Wheat,0.2628,|jump|<= 0.6 t/ha,PASS,p=0.000,Data-quality or scoping criterion
+2026-10-14T11:53:53+00:00,A.5,pettitt_detrended_p_Maize,0.288,>= 0.05 (no break once the trend is removed),PASS,change-year 2006/2007,Expected-result assertion
+2026-10-14T11:53:53+00:00,A.2,era2014_jump_Maize,-0.0004,|jump|<= 0.6 t/ha,PASS,p=0.995,Data-quality or scoping criterion
+2026-10-14T11:53:53+00:00,A.3,faostat_corr_Paddy,0.985,>= 0.8,PASS,mean|diff|=0.022 t/ha,Numerical agreement or reproduction
+2026-10-14T11:53:53+00:00,A.3,faostat_corr_Wheat,0.886,>= 0.8,PASS,mean|diff|=0.075 t/ha,Numerical agreement or reproduction
+2026-10-14T11:53:53+00:00,A.3,faostat_corr_Maize,0.983,>= 0.8,PASS,mean|diff|=0.025 t/ha,Numerical agreement or reproduction
+2026-10-14T11:53:53+00:00,A.4,era2014_encoded,True,"era2014 in modeling frame, binary",PASS,year FE absorbs it; +2014-only robustness in D/F,Structural integrity
+2026-10-14T11:53:53+00:00,C.1,wheat_EDD_sign,"beta=-0.0011,p=0.889",EDD sign<0 (heat harms wheat),PASS,,Expected-result assertion
+2026-10-14T11:57:39+00:00,C.thr.3,wheat_supWald_bootstrap_p,0.0075,<0.05 (multiplicity-aware),PASS,"B=399, wild cluster bootstrap under H0",Expected-result assertion
+2026-10-14T11:57:39+00:00,D.1,vardecomp_sums1_Paddy,1.0,≈1.0,PASS,,Mathematical identity
+2026-10-14T11:57:39+00:00,D.1,vardecomp_sums1_Wheat,1.0,≈1.0,PASS,,Mathematical identity
+2026-10-14T11:57:39+00:00,D.1,vardecomp_sums1_Maize,1.0,≈1.0,PASS,,Mathematical identity
+2026-10-14T11:57:39+00:00,MISS.1,max_feature_missing_Paddy,0.0,0% missing on modelling rows,PASS,fillna(0) in validation.py is then a no-op,Structural integrity
+2026-10-14T11:57:39+00:00,MISS.1,max_feature_missing_Wheat,0.0,0% missing on modelling rows,PASS,fillna(0) in validation.py is then a no-op,Structural integrity
+2026-10-14T11:57:39+00:00,MISS.1,max_feature_missing_Maize,0.0,0% missing on modelling rows,PASS,fillna(0) in validation.py is then a no-op,Structural integrity
+2026-10-15T02:56:44+00:00,D.2,no_material_skill_clim_Paddy,0.0496,pooled skill vs climatology < 0.1,PASS,"fold-mean 0.0554, median 0.0625",Expected-result assertion
+2026-10-15T03:02:17+00:00,MD.4,yearrank_gap_effect_Paddy,-0.0024,|Δ pooled skill vs climatology| < 0.02 with elapsed-year ranks,PASS,detrend insensitive to counting the 2017/18 gap as one or two years,Expected-result assertion
+2026-10-15T03:05:53+00:00,MD.6,no_material_skill_per_district_linear_Paddy,-0.0131,pooled skill vs climatology < 0.1 under the per_district_linear detrend,PASS,vs persistence +0.030; canonical clim +0.050,Expected-result assertion
+2026-10-15T03:09:38+00:00,MD.6,no_material_skill_pooled_quadratic_Paddy,0.03,pooled skill vs climatology < 0.1 under the pooled_quadratic detrend,PASS,vs persistence -0.041; canonical clim +0.050,Expected-result assertion
+2026-10-15T03:13:22+00:00,D.2,no_material_skill_clim_Wheat,0.0146,pooled skill vs climatology < 0.1,PASS,"fold-mean 0.0255, median 0.0208",Expected-result assertion
+2026-10-15T03:21:46+00:00,MD.4,yearrank_gap_effect_Wheat,0.0027,|Δ pooled skill vs climatology| < 0.02 with elapsed-year ranks,PASS,detrend insensitive to counting the 2017/18 gap as one or two years,Expected-result assertion
+2026-10-15T03:25:57+00:00,MD.6,no_material_skill_per_district_linear_Wheat,0.0102,pooled skill vs climatology < 0.1 under the per_district_linear detrend,PASS,vs persistence -0.062; canonical clim +0.015,Expected-result assertion
+2026-10-15T03:31:12+00:00,MD.6,no_material_skill_pooled_quadratic_Wheat,-0.0008,pooled skill vs climatology < 0.1 under the pooled_quadratic detrend,PASS,vs persistence -0.192; canonical clim +0.015,Expected-result assertion
+2026-10-15T03:35:44+00:00,D.2,no_material_skill_clim_Maize,0.0432,pooled skill vs climatology < 0.1,PASS,"fold-mean 0.0494, median 0.0297",Expected-result assertion
+2026-10-15T03:41:58+00:00,MD.4,yearrank_gap_effect_Maize,-0.0008,|Δ pooled skill vs climatology| < 0.02 with elapsed-year ranks,PASS,detrend insensitive to counting the 2017/18 gap as one or two years,Expected-result assertion
+2026-10-15T03:44:26+00:00,MD.6,no_material_skill_per_district_linear_Maize,0.0055,pooled skill vs climatology < 0.1 under the per_district_linear detrend,PASS,vs persistence +0.130; canonical clim +0.043,Expected-result assertion
+2026-10-15T03:46:58+00:00,MD.6,no_material_skill_pooled_quadratic_Maize,0.0366,pooled skill vs climatology < 0.1 under the pooled_quadratic detrend,PASS,vs persistence +0.166; canonical clim +0.043,Expected-result assertion
+2026-10-15T03:48:50+00:00,E.3,at_least_one_index_hedges,True,>=1 crop index beats placebo & >0,PASS,wheat grain-fill warmth index works,Expected-result assertion
+2026-10-15T03:48:50+00:00,E.4,no_zeroloss_pilot,0,no district with <2 loss events nominated,PASS,,Decision guardrail
+2026-10-15T03:49:46+00:00,F.1,wheat_warm_sign_clusterSE,"beta=-0.1016,p=0.000",sign<0 & p<0.10 under district-clustered SE,PASS,,Expected-result assertion
+2026-10-15T03:49:46+00:00,F.3,headline_stable_to_2014,"yearFE=-0.1016, eraDummy=-0.2741",wheat warm-exposure sign stable across 2014 handling,PASS,,Expected-result assertion
+2026-10-15T04:14:48+00:00,T1.3,voi_ladder_built,3 crops,ladder rows for all primary crops; pooled level R2 baseline-driven,PASS,,Artifact completeness
+2026-10-15T04:14:48+00:00,T2.2,areayield_benchmark_built,3 crops; wheat pooled HE=0.198,"area-yield ceiling vs weather-index hedging (pooled + per-district), per crop",PASS,,Artifact completeness
+2026-10-15T04:14:49+00:00,T4.3,monsoon_volatility_built,3 crops,CV + shock-share per crop,PASS,US Corn-Belt gs-precip CV reference ~0.2-0.3 (confirm cite before use),Artifact completeness
+2026-10-15T04:14:50+00:00,DM.1,no_zeroloss_nominated,"7 viable, 0 with <2 loss events",guardrail: no district with no observed loss is nominated for a pilot,PASS,,Decision guardrail
+2026-10-15T04:14:50+00:00,DM.3,decision_map_built,"223 district-crops, 7 viable",per district-crop recommendation written,PASS,,Artifact completeness
+2026-10-15T04:14:50+00:00,GAP.1,corpus_coded,"42 corpus + 3 sweep rows, N=38 empirical (1 dup, 3 reviews)",every paper coded on target/benchmark/setting; N excludes dups+reviews+sweep,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,U.4,uncertainty_built,"9 rows; wheat hedging 0.198 [0.113, 0.286]",CIs for pooled hedging + 2 skill metrics per crop,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_algorithm_comparison.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_climate_coefficients.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_hedging_effectiveness.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_predictability_skill.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_variance_decomposition.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,G.2,figure_wheat_heat_threshold.png,ok,non-empty PNG,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,H.1,no_logs_in_canonical,0,0 logs/dev in outputs/paper/,PASS,,Process or evidence hygiene
+2026-10-15T04:23:23+00:00,H.1,manifest_complete,"21 entries, 0 missing",every canonical artifact present,PASS,,Artifact completeness
+2026-10-15T04:23:23+00:00,H.2,every_script_classified,36,all scripts (canonical + legacy) classified in MANIFEST,PASS,,Process or evidence hygiene
+2026-10-15T04:23:23+00:00,R1,legacy_readme_present,10 legacy scripts,scripts/legacy/README.md documents every moved script,PASS,,Process or evidence hygiene
+2026-10-15T04:23:23+00:00,R2,main_entrypoint_complete,"23 stages, 0 missing",study_long/main.py orchestrates all canonical scripts in order,PASS,,Process or evidence hygiene
+2026-10-15T04:23:23+00:00,T5,citations_confirmed,0 unconfirmed [M] tags,all [M] metadata-only citations verified against source,PASS,,Process or evidence hygiene
+2026-10-15T04:23:24+00:00,H.3,degree_days_reproduce,9.09e-13,<1e-9 exact,PASS,,Numerical agreement or reproduction
+2026-10-15T04:23:24+00:00,H.3,fe_coefs_reproduce,4.97e-05,<1e-3 (rounding in saved csv),PASS,,Numerical agreement or reproduction
+2026-10-15T04:29:01+00:00,H.3,rf_path_deterministic,True,identical predictions across two seeded runs,PASS,,Numerical agreement or reproduction
+2026-10-15T04:29:01+00:00,H.4,ledger_no_fail,0,zero FAIL rows,PASS,172 rows across 66 steps,Process or evidence hygiene

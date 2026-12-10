@@ -1,0 +1,53 @@
+{
+ "mutant": "M2_variant_spelling",
+ "description": "Boundary source spells a district 'Kabhrepalanchok', a variant absent from the NDVI name map",
+ "stages_rerun": [
+  "ndvi",
+  "crop_verify",
+  "climate",
+  "climate_verify",
+  "features",
+  "master",
+  "baseline",
+  "degdays",
+  "scope",
+  "A_break",
+  "C_infer",
+  "C_wheat",
+  "D_ceiling"
+ ],
+ "exit_code": 2,
+ "seconds": 22.0,
+ "stage_status": {
+  "ndvi": "completed",
+  "crop_verify": "completed",
+  "climate": "reused",
+  "climate_verify": "completed",
+  "features": "completed",
+  "master": "completed",
+  "baseline": "completed",
+  "degdays": "completed",
+  "scope": "completed",
+  "A_break": "completed",
+  "C_infer": "failed"
+ },
+ "stage_errors": [
+  "ValueError: The weights and list don't have the same length."
+ ],
+ "rows_written": 37,
+ "fail_rows": 1,
+ "fail_keys": [
+  "H.5:ledger_coverage"
+ ],
+ "nan_notes": [
+  "B.2:corr_EDD_vs_heatdays_Paddy"
+ ],
+ "gate": "rejected: H.5: coverage gate failed: 111 rows incl. this one; never_ran=8; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0",
+ "fail_entries_excl_gate": 0,
+ "gate_consistent": "rejected: H.5: coverage gate failed: 37 rows incl. this one; never_ran=35; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0",
+ "fail_entries_consistent": 0,
+ "gate_counts": {
+  "never_ran": 35
+ },
+ "gate_verdict": "rejected"
+}

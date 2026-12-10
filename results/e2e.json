@@ -1,0 +1,63 @@
+{
+ "git_revision": "cb17788fd2d711f4363cdc08dbc71b9098fab7fe",
+ "started": "2026-11-28T00:07:50+00:00",
+ "finished": "2026-11-28T00:21:45+00:00",
+ "gate": "accepted",
+ "stages": {
+  "completed": 22,
+  "reused": 1,
+  "failed": 0
+ },
+ "reused": [
+  "climate"
+ ],
+ "seconds": 7940.5,
+ "rows": 138,
+ "steps": 58,
+ "status": {
+  "NOTE": 84,
+  "PASS": 54
+ },
+ "h5": [
+  {
+   "timestamp": "2026-11-28T00:21:45+00:00",
+   "step": "H.5",
+   "metric": "ledger_coverage",
+   "value": "0",
+   "expected": "all 53 required checks passed once",
+   "status": "PASS",
+   "note": "138 rows incl. this one; never_ran=0; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0"
+  }
+ ],
+ "keys_equal_ref": true,
+ "n_shared": 137,
+ "status_equal_ref": true,
+ "value_diff": 7,
+ "value_diff_keys": [
+  "D.2:skill_clim_Wheat",
+  "D.2:loses_to_persistence_Wheat",
+  "D.3:post2014_skill_clim_Paddy",
+  "F.1:morans_I_wheat_resid",
+  "U.2:skill_vs_climatology_ci_Wheat",
+  "U.2:skill_vs_persistence_ci_Wheat",
+  "H.1:archived_count"
+ ],
+ "inventory_n": 53,
+ "tag_multi_stage": [],
+ "tag_mismatch_inventory": [],
+ "tagged_entries_segment2": 12,
+ "negative_checks": [
+  [
+   "delete B.2 dd_rows (stage completed)",
+   "H.5: coverage gate failed: 137 rows incl. this one; never_ran=0; unsaved=1; undeclared=0; duplicated=0; not_passed=0; FAIL=0"
+  ],
+  [
+   "delete B.2 dd_rows and mark degdays not completed",
+   "H.5: coverage gate failed: 137 rows incl. this one; never_ran=1; unsaved=0; undeclared=0; duplicated=0; not_passed=0; FAIL=0"
+  ],
+  [
+   "unchanged copy",
+   "accepted"
+  ]
+ ]
+}

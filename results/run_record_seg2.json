@@ -1,0 +1,75 @@
+{
+ "git_revision": "cb17788fd2d711f4363cdc08dbc71b9098fab7fe",
+ "started": "2026-11-28T00:07:50+00:00",
+ "full_run": false,
+ "stages": [
+  {
+   "id": "H_audit",
+   "status": "completed",
+   "seconds": 834.9
+  }
+ ],
+ "prior_completed": [
+  "ndvi",
+  "crop_verify",
+  "climate_verify",
+  "features",
+  "master",
+  "baseline",
+  "degdays",
+  "scope",
+  "A_break",
+  "C_infer",
+  "C_wheat",
+  "D_ceiling",
+  "E_index",
+  "F_robust",
+  "T1_voi",
+  "T2_areayield",
+  "T4_volatility",
+  "DM_map",
+  "GAP_corpus",
+  "U_uncertainty",
+  "G_figures"
+ ],
+ "gate": "accepted",
+ "finished": "2026-11-28T00:21:45+00:00",
+ "stage_of": {
+  "H.1|no_logs_in_canonical": [
+   "H_audit"
+  ],
+  "H.1|archived_count": [
+   "H_audit"
+  ],
+  "H.1|manifest_complete": [
+   "H_audit"
+  ],
+  "H.2|every_script_classified": [
+   "H_audit"
+  ],
+  "R1|legacy_readme_present": [
+   "H_audit"
+  ],
+  "R2|main_entrypoint_complete": [
+   "H_audit"
+  ],
+  "T5|citations_confirmed": [
+   "H_audit"
+  ],
+  "H.3|degree_days_reproduce": [
+   "H_audit"
+  ],
+  "H.3|fe_coefs_reproduce": [
+   "H_audit"
+  ],
+  "H.3|rf_path_deterministic": [
+   "H_audit"
+  ],
+  "H.4|ledger_no_fail": [
+   "H_audit"
+  ],
+  "H.5|ledger_coverage": [
+   "None"
+  ]
+ }
+}

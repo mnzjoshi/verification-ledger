@@ -1,0 +1,37 @@
+{
+ "mutant": "M1b_drop_district_late",
+ "description": "One district (Bhaktapur) filtered out after the master panel's checks, just before it is saved",
+ "stages_rerun": [
+  "master",
+  "baseline",
+  "degdays",
+  "scope",
+  "A_break",
+  "C_infer",
+  "C_wheat",
+  "D_ceiling"
+ ],
+ "exit_code": 0,
+ "seconds": 1752.9,
+ "stage_status": {
+  "master": "completed",
+  "baseline": "completed",
+  "degdays": "completed",
+  "scope": "completed",
+  "A_break": "completed",
+  "C_infer": "completed",
+  "C_wheat": "completed",
+  "D_ceiling": "completed"
+ },
+ "stage_errors": [],
+ "rows_written": 64,
+ "fail_rows": 0,
+ "fail_keys": [],
+ "nan_notes": [
+  "B.2:corr_EDD_vs_heatdays_Paddy"
+ ],
+ "gate": "accepted",
+ "fail_entries_excl_gate": 0,
+ "gate_counts": {},
+ "gate_verdict": "accepted"
+}

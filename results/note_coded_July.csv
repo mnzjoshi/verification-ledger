@@ -1,0 +1,85 @@
+timestamp,step,metric,value,expected,status,note,latent
+2026-07-07T09:49:22+00:00,B.2,corr_EDD_vs_heatdays_Paddy,nan,>0.6 expected,NOTE,,True
+2026-07-07T09:49:22+00:00,B.2,corr_EDD_vs_heatdays_Wheat,0.732,>0.6 expected,NOTE,,True
+2026-07-07T09:49:22+00:00,B.2,corr_EDD_vs_heatdays_Maize,0.725,>0.6 expected,NOTE,,True
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Paddy,baseR2=0.599 between=65.3% shock=16.4%,decision=Full,NOTE,"73 districts, 1533 obs",False
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Maize,baseR2=0.266 between=34.7% shock=33.2%,decision=Conditional,NOTE,"75 districts, 1574 obs",False
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Millet,baseR2=0.045 between=14.4% shock=91.1%,decision=Scoped out,NOTE,"75 districts, 1460 obs",False
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Buckwheat,baseR2=-0.019 between=11.0% shock=89.9%,decision=Scoped out,NOTE,"67 districts, 699 obs",False
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Wheat,baseR2=0.431 between=49.2% shock=28.0%,decision=Full,NOTE,"75 districts, 1574 obs",False
+2026-07-07T09:49:22+00:00,SCOPE.1,diagnostics_Barley,baseR2=0.127 between=24.0% shock=54.5%,decision=Scoped out,NOTE,"75 districts, 1482 obs",False
+2026-07-07T09:49:23+00:00,A.1,pettitt_change_year_Paddy,2010/2011,near 2014/2015: False,NOTE,"K=96, p≈0.003",False
+2026-07-07T09:49:23+00:00,A.1,chow_p_Paddy,0.0172,break if <0.01,NOTE,F=4.07; break_detected=False,True
+2026-07-07T09:49:23+00:00,A.1,pettitt_change_year_Wheat,2010/2011,near 2014/2015: False,NOTE,"K=96, p≈0.003",False
+2026-07-07T09:49:23+00:00,A.1,chow_p_Wheat,0.0,break if <0.01,NOTE,F=21.20; break_detected=True,True
+2026-07-07T09:49:23+00:00,A.1,pettitt_change_year_Maize,2010/2011,near 2014/2015: False,NOTE,"K=96, p≈0.003",False
+2026-07-07T09:49:23+00:00,A.1,chow_p_Maize,0.0,break if <0.01,NOTE,F=18.79; break_detected=True,True
+2026-07-07T09:49:23+00:00,A.3,faostat_era_jump_Paddy,panel +0.145 (p=0.41) vs FAOSTAT +0.044 (p=0.77),similar & insignificant => splice did not corrupt levels,NOTE,,True
+2026-07-07T09:49:23+00:00,A.3,faostat_era_jump_Wheat,panel +0.326 (p=0.22) vs FAOSTAT +0.144 (p=0.28),similar & insignificant => splice did not corrupt levels,NOTE,,True
+2026-07-07T09:49:23+00:00,A.3,faostat_era_jump_Maize,panel +0.067 (p=0.64) vs FAOSTAT -0.050 (p=0.66),similar & insignificant => splice did not corrupt levels,NOTE,,True
+2026-07-07T09:49:23+00:00,C.1,Paddy_EDD,"beta=-0.0014,p=0.745",context,NOTE,,False
+2026-07-07T09:49:23+00:00,C.1,Maize_EDD,"beta=+0.0504,p=0.086",context,NOTE,,False
+2026-07-07T09:49:24+00:00,C.2,wheat_EDD_sign_stable_SEASON,3/6 specs sign<0,intermediate (superseded by C.thr),NOTE,"p range [0.136,0.977]; whole-season EDD@31C",False
+2026-07-07T09:49:24+00:00,C.2,maize_precipsq_curvature,6/6 specs P2>0,>=3 specs convex,NOTE,,True
+2026-07-07T09:49:34+00:00,C.3,wheat_EDD_placebo_p_SEASON,0.98,intermediate (superseded by C.thr),NOTE,"whole-season EDD@31C null; obs=-0.0011, nperm=50",False
+2026-07-07T09:49:35+00:00,C.4,wheat_EDD_loyo_sign_share_SEASON,0.714,intermediate (superseded by C.thr),NOTE,whole-season EDD@31C; n=21,False
+2026-07-07T09:49:35+00:00,C.verdict,wheat_heat_channel_SEASON,fragile (whole-season EDD@31C),superseded by C.thr (grain-fill),NOTE,whole-season EDD@31C had too few exceedances,False
+2026-07-07T09:52:26+00:00,C.thr.1,wheat_tau_hat,25,data-estimated,NOTE,sup-Wald=15.04,False
+2026-07-07T09:52:26+00:00,C.thr.2,wheat_naive_p_at_tauhat,0.0001,uncorrected (for contrast),NOTE,+dist-trends p=0.0057,False
+2026-07-07T09:52:26+00:00,C.verdict,wheat_heat_channel_final,estimated-threshold significant,"tau_hat=25C, sup-p=0.007",NOTE,supersedes the whole-season-EDD verdict,False
+2026-07-07T09:52:27+00:00,D.1,between_share_Paddy,0.653,structural level share,NOTE,,False
+2026-07-07T09:52:27+00:00,D.1,between_share_Wheat,0.492,structural level share,NOTE,,False
+2026-07-07T09:52:27+00:00,D.1,between_share_Maize,0.347,structural level share,NOTE,,False
+2026-07-07T09:54:53+00:00,D.2,skill_clim_Paddy,0.0554,~0 (near no skill),NOTE,,True
+2026-07-07T09:57:17+00:00,D.2,skill_clim_Wheat,0.0255,~0 (near no skill),NOTE,,True
+2026-07-07T09:59:50+00:00,D.2,skill_clim_Maize,0.0494,~0 (near no skill),NOTE,,True
+2026-07-07T10:00:22+00:00,D.3,post2014_skill_clim_Paddy,0.2307,conclusion stable,NOTE,,True
+2026-07-07T10:00:55+00:00,D.3,post2014_skill_clim_Wheat,0.0157,conclusion stable,NOTE,,True
+2026-07-07T10:01:27+00:00,D.3,post2014_skill_clim_Maize,0.1988,conclusion stable,NOTE,,True
+2026-07-07T10:01:27+00:00,E.1,basisrisk_unit_test,"passed (perfect->hedge, random->~0)",tests/test_index_eval.py,NOTE,payout-loss corr + downside-semivar + CRRA verified,False
+2026-07-07T10:01:28+00:00,E.3,hedging_vs_placebo_Paddy,"he=-0.406, placebo=-0.321, beats=False",index should beat placebo & >0,NOTE,index does NOT hedge (negative finding — reportable),True
+2026-07-07T10:01:28+00:00,E.3,median_payout_loss_corr_Paddy,-0.103,basis-risk quality,NOTE,,False
+2026-07-07T10:01:28+00:00,E.3,median_ce_gain_Paddy,-0.0295,t/ha CRRA(2) welfare gain,NOTE,,False
+2026-07-07T10:01:28+00:00,E.3,hedging_vs_placebo_Wheat,"he=0.193, placebo=-0.011, beats=True",index should beat placebo & >0,NOTE,WORKS,True
+2026-07-07T10:01:28+00:00,E.3,median_payout_loss_corr_Wheat,0.5,basis-risk quality,NOTE,,False
+2026-07-07T10:01:28+00:00,E.3,median_ce_gain_Wheat,0.0,t/ha CRRA(2) welfare gain,NOTE,,False
+2026-07-07T10:01:28+00:00,E.3,hedging_vs_placebo_Maize,"he=-0.303, placebo=-0.160, beats=False",index should beat placebo & >0,NOTE,index does NOT hedge (negative finding — reportable),True
+2026-07-07T10:01:28+00:00,E.3,median_payout_loss_corr_Maize,-0.097,basis-risk quality,NOTE,,False
+2026-07-07T10:01:28+00:00,E.3,median_ce_gain_Maize,-0.0034,t/ha CRRA(2) welfare gain,NOTE,,False
+2026-07-07T10:01:28+00:00,E.4,pilot_shortlist_size,11,districts with index hedging value,NOTE,,False
+2026-07-07T10:01:29+00:00,F.1,morans_I_wheat_resid,-0.091,≈0 ideal,NOTE,perm p=0.170,True
+2026-07-07T10:01:29+00:00,F.2,wheat_warmth_vs_rainfall_hedging,"warmth=0.193, rainfall=0.025",engineered warmth should beat off-the-shelf rainfall,NOTE,WARMTH WINS,True
+2026-07-07T10:08:51+00:00,T1.1,dR2_climate_ndvi_Paddy,0.0442,~0 expected on level (baseline dominates),NOTE,M0(base)=0.614 -> M1(+clim+ndvi)=0.658,True
+2026-07-07T10:08:51+00:00,T1.2,dR2_disaster_Paddy,0.0153,"marginal value of disaster (2010+, level)",NOTE,RRMSE M1=15.9%,False
+2026-07-07T10:16:36+00:00,T1.1,dR2_climate_ndvi_Wheat,0.0404,~0 expected on level (baseline dominates),NOTE,M0(base)=0.098 -> M1(+clim+ndvi)=0.138,True
+2026-07-07T10:16:36+00:00,T1.2,dR2_disaster_Wheat,0.0191,"marginal value of disaster (2010+, level)",NOTE,RRMSE M1=24.5%,False
+2026-07-07T10:24:10+00:00,T1.1,dR2_climate_ndvi_Maize,0.0276,~0 expected on level (baseline dominates),NOTE,M0(base)=0.344 -> M1(+clim+ndvi)=0.372,True
+2026-07-07T10:24:10+00:00,T1.2,dR2_disaster_Maize,0.0584,"marginal value of disaster (2010+, level)",NOTE,RRMSE M1=25.2%,False
+2026-07-07T10:24:10+00:00,T2.1,weather_vs_areayield_Paddy,weather HE=-0.404 vs area-yield 1.00 (lose 1.40),basis-risk cost of dropping crop-cutting,NOTE,payout-loss corr median=-0.10,False
+2026-07-07T10:24:10+00:00,T2.1,weather_vs_areayield_Wheat,weather HE=0.000 vs area-yield 1.00 (lose 1.00),basis-risk cost of dropping crop-cutting,NOTE,payout-loss corr median=0.50,False
+2026-07-07T10:24:11+00:00,T2.1,weather_vs_areayield_Maize,weather HE=-0.151 vs area-yield 1.00 (lose 1.15),basis-risk cost of dropping crop-cutting,NOTE,payout-loss corr median=-0.10,False
+2026-07-07T10:24:11+00:00,T4.1,gs_precip_CV_Paddy,0.166,monsoon volatility (higher=harder),NOTE,median across districts,False
+2026-07-07T10:24:11+00:00,T4.2,shock_var_share_Paddy,0.851,idiosyncratic shock share of within-district yield variance,NOTE,,False
+2026-07-07T10:24:11+00:00,T4.1,gs_precip_CV_Wheat,0.413,monsoon volatility (higher=harder),NOTE,median across districts,False
+2026-07-07T10:24:11+00:00,T4.2,shock_var_share_Wheat,0.939,idiosyncratic shock share of within-district yield variance,NOTE,,False
+2026-07-07T10:24:11+00:00,T4.1,gs_precip_CV_Maize,0.157,monsoon volatility (higher=harder),NOTE,median across districts,False
+2026-07-07T10:24:11+00:00,T4.2,shock_var_share_Maize,0.848,idiosyncratic shock share of within-district yield variance,NOTE,,False
+2026-07-07T10:24:12+00:00,DM.2,index_viable_Paddy,1/73 districts,district-crops where a cheap index supplements crop-cutting,NOTE,INSUFFICIENT_LOSS:62; KEEP_AREA_YIELD:8; INDEX_MARGINAL:2; INDEX_VIABLE:1,False
+2026-07-07T10:24:12+00:00,DM.2,index_viable_Wheat,4/75 districts,district-crops where a cheap index supplements crop-cutting,NOTE,INSUFFICIENT_LOSS:43; KEEP_AREA_YIELD:25; INDEX_VIABLE:4; INDEX_MARGINAL:3,False
+2026-07-07T10:24:12+00:00,DM.2,index_viable_Maize,1/75 districts,district-crops where a cheap index supplements crop-cutting,NOTE,INSUFFICIENT_LOSS:67; KEEP_AREA_YIELD:6; INDEX_MARGINAL:1; INDEX_VIABLE:1,False
+2026-07-07T10:24:12+00:00,GAP.2,leg_a_naive_benchmark,0/38,studies benchmarking vs a naive baseline (lower=gap supported),NOTE,,False
+2026-07-07T10:24:12+00:00,GAP.3,leg_b_developing_vs_datarich,20 developing / 16 rich / 38,data-rich-concentration leg is overstated if developing is large,NOTE,,False
+2026-07-07T10:24:12+00:00,GAP.4,leg_c_detrended_shock,10/38,studies targeting the detrended shock (level-not-shock leg overstated if large),NOTE,,False
+2026-07-07T10:24:12+00:00,GAP.5,nepal_himalayan_studies,0/38,Nepal/Himalayan insurable-shock studies (the surviving setting gap),NOTE,,False
+2026-07-07T10:24:12+00:00,GAP.6,sweep_counterexamples,"3 found, 2 benchmark naive","adversarial sweep: naive benchmarking exists in operational forecasting, not index insurance",NOTE,scopes the claim to the index-insurance subfield; corroborates thin-margin result,False
+2026-07-07T10:24:12+00:00,U.1,hedging_ci_Paddy,"-0.406 [-0.571, -0.235]",95% cluster-bootstrap CI over districts,NOTE,n=73 districts,False
+2026-07-07T10:24:12+00:00,U.1,hedging_ci_Wheat,"0.193 [0.108, 0.281]",95% cluster-bootstrap CI over districts,NOTE,n=75 districts,False
+2026-07-07T10:24:13+00:00,U.1,hedging_ci_Maize,"-0.303 [-0.422, -0.181]",95% cluster-bootstrap CI over districts,NOTE,n=75 districts,False
+2026-07-07T10:26:39+00:00,U.2,skill_vs_climatology_ci_Paddy,"0.055 [0.014, 0.097]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:26:39+00:00,U.2,skill_vs_persistence_ci_Paddy,"-0.698 [-1.743, -0.067]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:29:15+00:00,U.2,skill_vs_climatology_ci_Wheat,"0.026 [-0.032, 0.085]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:29:15+00:00,U.2,skill_vs_persistence_ci_Wheat,"-0.772 [-1.328, -0.331]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:31:47+00:00,U.2,skill_vs_climatology_ci_Maize,"0.049 [0.012, 0.086]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:31:47+00:00,U.2,skill_vs_persistence_ci_Maize,"-0.624 [-1.124, -0.160]",95% bootstrap CI over LOYO folds,NOTE,n=16 folds,False
+2026-07-07T10:31:47+00:00,U.3,shortlist_fragility,"6 viable, median n_loss_events=2",per-district HE not individually estimable at n~2; pooled CI (U.1) is the credible interval,NOTE,,False
+2026-07-07T10:31:47+00:00,H.1,archived_count,1,moved to outputs/_archive/,NOTE,,False
