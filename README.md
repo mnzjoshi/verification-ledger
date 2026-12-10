@@ -4,7 +4,7 @@ Evidence package for the paper *Verification Ledgers for Auditable Machine Learn
 
 The paper studies a run-time verification ledger in a multi-source machine learning pipeline for index-based crop insurance in Nepal, and evaluates a coverage gate that reconciles a predeclared inventory of required checks with saved ledger entries and execution records.
 
-This repository holds the ledgers, the gate, the reviewed inventory, the experiment scripts and their outputs. The full research pipeline is held in a separate private repository; the git revisions named below refer to it.
+This repository holds the ledgers, the gate, the reviewed inventory, the experiment scripts and their outputs. The full research pipeline is held in a separate private repository. Every git revision and branch named in this README and in the paper (5831cfc, d1b79ec, f6ce58f on branch `coverage-gate`, cb17788 and 24c3728 on branch `gate-run-jul`, 937c5f1) refers to that private repository, not to this one, which holds a single snapshot commit.
 
 ## Contents
 
@@ -51,12 +51,23 @@ The end-to-end run used two CPU cores. Library versions were not recorded with t
 
 ## Data
 
-No raw source data are redistributed here. The pipeline uses district cereal statistics, national cereal series, ERA5 daily statistics on single levels (Copernicus Climate Data Store dataset `derived-era5-single-levels-daily-statistics`, 0.25°, 2002 to 2024), district vegetation indices, administrative boundaries and disaster incident records. [Authors to state the source and access conditions of each dataset.]
+No raw source data are redistributed here. The pipeline uses:
+
+| Data | Source | Access |
+| --- | --- | --- |
+| District cereal statistics | Ministry of Agriculture and Livestock Development (MoALD), *Statistical Information on Nepalese Agriculture* | Published annual reports |
+| National cereal yields (2014 cross-check) | FAOSTAT, Food and Agriculture Organization of the United Nations | CC BY 4.0 |
+| Daily climate, 2002 to 2024 | ERA5 daily statistics on single levels, Copernicus Climate Data Store (`derived-era5-single-levels-daily-statistics`, 0.25°) | Licence to use Copernicus Products |
+| District vegetation index (NDVI) | *Nepal: NDVI at Subnational Level*, NASA and WFP, via the Humanitarian Data Exchange | Creative Commons Attribution International |
+| District boundaries | Administrative boundaries of Nepal's 75 districts | See the source's terms |
+| Disaster incident records | National Emergency Operation Centre (NEOC), Ministry of Home Affairs | Export from the source |
+
+Copies of every input except ERA5 are held in the private pipeline repository and are available from the corresponding author on request, subject to each source's terms.
 
 ## Licence
 
-[Authors to choose a licence.]
+Code (`gate/`, `experiments/`) is released under the MIT License (`LICENSE`). Ledgers, the inventory, results and figures (`ledgers/`, `inventory/`, `results/`, `figures/`) are released under the Creative Commons Attribution 4.0 International licence (`LICENSE-DATA`).
 
 ## Citation
 
-M. Joshi, S. Shrestha, and M. Pokharel. "Verification ledgers for auditable machine learning pipelines: A technical case study from Nepal." *Deerwalk Journal of Computer Science and Information Technology*, [volume, issue, pages, year to be added].
+M. Joshi, S. Shrestha, and M. Pokharel. "Verification ledgers for auditable machine learning pipelines: A technical case study from Nepal." *Deerwalk Journal of Computer Science and Information Technology*, forthcoming.
